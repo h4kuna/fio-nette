@@ -3,6 +3,17 @@ parameters:
 	paths:
 		- src
 		- tests/src
+	exceptions:
+		check:
+			missingCheckedExceptionInThrows: true
+			tooWideThrowType: true
+		uncheckedExceptionClasses:
+			- LogicException
+	ignoreErrors:
+		- # @throws is not needed in tests
+			identifier: missingType.checkedException
+			path: tests/*
+			reportUnmatched: false
 
 includes:
 	- vendor/phpstan/phpstan-strict-rules/rules.neon
